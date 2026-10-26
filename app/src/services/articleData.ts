@@ -17,8 +17,11 @@ export type ArticleSummary = Pick<
   '_id' | 'title' | 'slug' | 'excerpt' | 'date' | 'comingSoon'
 >;
 
+// Temporarily hide this article without deleting its CMS content. Remove to restore.
+const visibleArticle = `_type == "article" && slug.current != "but-what-about-the-consumer"`;
+
 export const getArticleSummaries = async (): Promise<ArticleSummary[]> => {
-  const query = `*[_type == "article" && defined(slug.current)] | order(date desc, _id asc) {
+  const query = `*[${visibleArticle} && defined(slug.current)] | order(date desc, _id asc) {
     _id, title, slug, excerpt, date, comingSoon
   }`;
   const articles = await client.fetch<ArticleSummary[]>(query);
@@ -26,7 +29,7 @@ export const getArticleSummaries = async (): Promise<ArticleSummary[]> => {
 };
 
 export const getArticles = async (): Promise<Article[]> => {
-  const query = `*[_type == "article"] | order(date desc) {
+  const query = `*[${visibleArticle}] | order(date desc) {
       _id,
       title,
       slug,
@@ -42,7 +45,7 @@ export const getArticles = async (): Promise<Article[]> => {
 export const getArticleBySlug = async (
   slug: string
 ): Promise<Article | null> => {
-  const query = `*[_type == "article" && slug.current == $slug][0] {
+  const query = `*[${visibleArticle} && slug.current == $slug][0] {
       _id,
       title,
       slug,
