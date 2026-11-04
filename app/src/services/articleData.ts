@@ -17,8 +17,14 @@ export type ArticleSummary = Pick<
   '_id' | 'title' | 'slug' | 'excerpt' | 'date' | 'comingSoon'
 >;
 
-// Temporarily hide this article without deleting its CMS content. Remove to restore.
-const visibleArticle = `_type == "article" && slug.current != "but-what-about-the-consumer"`;
+// Temporarily hide these articles without deleting their CMS content.
+// Remove a slug here to restore it; empty the array to show everything.
+const hiddenSlugs = [
+  'but-what-about-the-consumer',
+  'interaction-models-financial-streams',
+];
+
+const visibleArticle = `_type == "article" && !(slug.current in ${JSON.stringify(hiddenSlugs)})`;
 
 export const getArticleSummaries = async (): Promise<ArticleSummary[]> => {
   const query = `*[${visibleArticle} && defined(slug.current)] | order(date desc, _id asc) {
