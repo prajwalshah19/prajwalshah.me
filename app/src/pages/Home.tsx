@@ -18,6 +18,23 @@ const portableTextComponents: PortableTextComponents = {
       return <p className="mb-4">{children}</p>;
     },
   },
+  marks: {
+    // Inline (not inline-flex) so long link text still wraps mid-phrase.
+    link: ({ value, children }) => (
+      <a
+        href={value?.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline underline-offset-2 hover:opacity-70 transition-opacity"
+      >
+        {children}
+        <ArrowUpRight
+          className="inline w-3 h-3 ml-0.5 align-[-0.1em] shrink-0"
+          aria-hidden="true"
+        />
+      </a>
+    ),
+  },
 };
 
 const Home: React.FC = () => {
