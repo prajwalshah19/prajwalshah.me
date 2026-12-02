@@ -1,5 +1,5 @@
 // src/App.tsx
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { lazy } from 'react';
 import RouteLayout from './components/RouteLayout';
 import ScrollToTop from './components/ScrollToTop';
@@ -13,7 +13,7 @@ const BoardDetail = lazy(() => import('./pages/BoardDetail'));
 
 function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <ScrollToTop />
         <Routes>
           <Route element={<RouteLayout />}>
@@ -37,7 +37,7 @@ function App() {
             <Route path="*" element={<p className="p-8 text-center">Page not found</p>} />
           </Route>
         </Routes>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 
