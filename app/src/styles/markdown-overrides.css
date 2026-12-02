@@ -10,6 +10,7 @@
   --md-quiet: rgba(2, 48, 32, 0.7);
   /* #ffd700 is only 1.4:1 on white; this keeps the gold hue at 5.07:1. */
   --md-link: #8a6a00;
+  --md-surface: rgba(2, 48, 32, 0.08);
 }
 
 .dark .markdown-body {
@@ -17,6 +18,7 @@
   --md-rule: rgba(255, 255, 255, 0.3);
   --md-quiet: rgba(255, 255, 255, 0.7);
   --md-link: var(--color-accent);
+  --md-surface: rgba(255, 255, 255, 0.12);
 }
 
 .markdown-body h1,
@@ -35,7 +37,7 @@
 }
 
 .markdown-body pre {
-  background-color: #f6f8fa !important;
+  background-color: var(--md-surface) !important;
   border-radius: 6px;
   padding: 1em;
   overflow: auto;
@@ -44,9 +46,17 @@
   margin-bottom: 1em;
 }
 
+/* Inline code tracked the light theme only, so it rendered as a bright
+   pill on the dark ground. Follow the theme instead. */
 .markdown-body code {
-  background-color: #f6f8fa !important;
-  color: var(--color-primary);
+  background-color: var(--md-surface) !important;
+  color: inherit;
+  border-radius: 4px;
+}
+
+/* Inside a block, the <pre> already carries the surface. */
+.markdown-body pre code {
+  background-color: transparent !important;
 }
 
 .markdown-body table {
@@ -205,4 +215,63 @@
   font-size: 0.6875rem;
   font-style: normal;
   opacity: 0.85;
+}
+
+/* Collapsible sections authored in CMS markdown (<details>/<summary>) */
+.markdown-body details {
+  margin: 0.7em 0;
+}
+
+.markdown-body summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  cursor: pointer;
+  /* Replace the native triangle with the chevron below. */
+  list-style: none;
+  color: var(--md-quiet);
+  transition: color 0.15s ease;
+}
+
+.markdown-body summary::-webkit-details-marker {
+  display: none;
+}
+
+.markdown-body summary:hover,
+.markdown-body details[open] > summary {
+  color: inherit;
+}
+
+.markdown-body summary:focus-visible {
+  outline: 2px solid var(--md-rule);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.markdown-body summary::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.38em;
+  height: 0.38em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.markdown-body details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+/* Indent the revealed body so it reads as nested under the summary. */
+.markdown-body details > *:not(summary) {
+  margin: 0.5em 0 0;
+  padding-left: 1.05em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-body summary,
+  .markdown-body summary::before {
+    transition: none;
+  }
 }
