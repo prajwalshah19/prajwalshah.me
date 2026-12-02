@@ -46,16 +46,21 @@ const WaitlistForm: React.FC = () => {
 
     setStatus({ kind: 'sending' });
     try {
+      // FormData, not JSON. A JSON body sets Content-Type: application/json,
+      // which is not CORS-safelisted and so triggers an OPTIONS preflight;
+      // Web3Forms answers preflights with 403 and no Access-Control-Allow-Origin,
+      // so the browser blocks the request. multipart/form-data is safelisted,
+      // so the POST goes straight through as a simple request.
+      const payload = new FormData();
+      payload.append('access_key', WEB3FORMS_KEY);
+      payload.append('subject', `PAS access request: ${handle}`);
+      payload.append('from_name', 'prajwalshah.me');
+      payload.append('github_username', handle);
+      payload.append('profile', `https://github.com/${handle}`);
+
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `PAS access request: ${handle}`,
-          from_name: 'prajwalshah.me',
-          github_username: handle,
-          profile: `https://github.com/${handle}`,
-        }),
+        body: payload,
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
