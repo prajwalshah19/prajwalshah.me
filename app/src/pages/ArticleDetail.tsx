@@ -5,6 +5,19 @@ import RequestError from '../components/RequestError';
 import { getArticleBySlug } from '../services/articleData';
 import { useRequest } from '../hooks/useRequest';
 
+// Stored as an ISO date; shown as "November 2026". UTC so the day a post was
+// filed can't roll the month backwards in a western timezone.
+const monthYear = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function formatDate(value: string): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : monthYear.format(date);
+}
+
 const ArticleDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const result = useRequest(slug || '', getArticleBySlug);
@@ -24,7 +37,11 @@ const ArticleDetail = () => {
         <p className="text-sm text-primary dark:text-secondary opacity-60 mt-4">Coming soon</p>
       ) : (
         <>
-          {article.date && <p className="text-sm text-primary dark:text-secondary mb-8">{article.date}</p>}
+          {article.date && (
+            <p className="text-sm text-primary dark:text-secondary mb-8">
+              <time dateTime={article.date}>{formatDate(article.date)}</time>
+            </p>
+          )}
           <MarkdownRenderer markdown={content.replace(/^\s*#\s+.+\n?/, '')} />
         </>
       )}
