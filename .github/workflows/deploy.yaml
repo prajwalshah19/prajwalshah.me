@@ -23,9 +23,6 @@ jobs:
       SANITY_STUDIO_DATASET: ${{ vars.SANITY_DATASET || 'production' }}
       VITE_SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID || 'kp6s20e6' }}
       VITE_SANITY_DATASET: ${{ vars.SANITY_DATASET || 'production' }}
-      # Public Web3Forms key for the PAS access form. Safe to expose in the
-      # bundle; it only authorizes sending to the address it is registered to.
-      VITE_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
       SANITY_CLI_NO_TELEMETRY: '1'
     steps:
       - uses: actions/checkout@v4

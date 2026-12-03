@@ -4,7 +4,6 @@ import { Link, useLocation } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { ArrowUpRight } from 'lucide-react';
-import WaitlistForm from './WaitlistForm';
 import 'github-markdown-css';
 import '../styles/markdown-overrides.css';
 
@@ -68,22 +67,7 @@ function MarkdownLink({ href, children, node, ...props }: React.ComponentProps<'
   );
 }
 
-// CMS markdown opts into interactive widgets with a data attribute, e.g.
-// <div data-widget="pas-waitlist"></div>. Unknown widgets render nothing
-// rather than leaving an empty box on the page.
-const widgets: Record<string, React.FC> = { 'pas-waitlist': WaitlistForm };
-
-function MarkdownDiv({ node, children, ...props }: React.ComponentProps<'div'> & ExtraProps) {
-  void node;
-  const widget = (props as Record<string, unknown>)['data-widget'];
-  if (typeof widget === 'string') {
-    const Widget = widgets[widget];
-    return Widget ? <Widget /> : null;
-  }
-  return <div {...props}>{children}</div>;
-}
-
-const components: Components = { a: MarkdownLink, div: MarkdownDiv };
+const components: Components = { a: MarkdownLink };
 
 const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown }) => {
   const location = useLocation();
