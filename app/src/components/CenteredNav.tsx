@@ -3,10 +3,7 @@ import ThemeToggle from './ThemeToggle';
 
 const links = [
   { to: '/projects', label: 'Projects' },
-  // Writing is hidden while every article is filtered out by hiddenSlugs in
-  // services/articleData.ts, so the link would only lead to "No writing yet."
-  // Restore this line once something is published there.
-  // { to: '/writing', label: 'Writing' },
+  { to: '/writing', label: 'Writing' },
   { to: '/board', label: 'Board' },
 ];
 
