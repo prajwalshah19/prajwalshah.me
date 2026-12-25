@@ -24,7 +24,12 @@ const hiddenSlugs = [
   'interaction-models-financial-streams',
 ];
 
-export const visibleArticle = `_type == "article" && !(slug.current in ${JSON.stringify(hiddenSlugs)})`;
+// Drafts reachable by direct URL but left out of every list.
+// Remove a slug here to list it.
+const unlistedSlugs = ['bootleggers-and-baptists'];
+
+const reachableArticle = `_type == "article" && !(slug.current in ${JSON.stringify(hiddenSlugs)})`;
+export const visibleArticle = `${reachableArticle} && !(slug.current in ${JSON.stringify(unlistedSlugs)})`;
 
 export const getArticleSummaries = async (): Promise<ArticleSummary[]> => {
   const query = `*[${visibleArticle} && defined(slug.current)] | order(date desc, _id asc) {
@@ -51,7 +56,7 @@ export const getArticles = async (): Promise<Article[]> => {
 export const getArticleBySlug = async (
   slug: string
 ): Promise<Article | null> => {
-  const query = `*[${visibleArticle} && slug.current == $slug][0] {
+  const query = `*[${reachableArticle} && slug.current == $slug][0] {
       _id,
       title,
       slug,
