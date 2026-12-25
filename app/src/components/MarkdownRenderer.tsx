@@ -3,7 +3,7 @@ import ReactMarkdown, { type Components, type ExtraProps } from 'react-markdown'
 import { Link, useLocation } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
-import { ArrowUpRight } from 'lucide-react';
+import InlineArrow from './InlineArrow';
 import 'github-markdown-css';
 import '../styles/markdown-overrides.css';
 
@@ -47,22 +47,21 @@ function MarkdownLink({ href, children, node, ...props }: React.ComponentProps<'
   // react-markdown's AST node is not a DOM attribute.
   void node;
   const { pathname, search } = useLocation();
-  const className = 'inline-flex items-center gap-1';
   if (href?.startsWith('#')) {
-    return <Link {...props} to={{ pathname, search, hash: href }} className={className}>{children}</Link>;
+    return <Link {...props} to={{ pathname, search, hash: href }}>{children}</Link>;
   }
   const external = href?.startsWith('http');
+  // Citations like "[2, §9]" stay on one line.
+  const citation = String(children).startsWith('[');
   return (
     <a
       {...props}
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className={className}
+      className={citation ? 'whitespace-nowrap' : undefined}
     >
       {children}
-      {external && (
-        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-      )}
+      {external && <InlineArrow />}
     </a>
   );
 }

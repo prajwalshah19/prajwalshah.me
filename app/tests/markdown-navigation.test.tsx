@@ -140,5 +140,5 @@ test('external links retain a safe new-tab target and styling', () => {
   expect(link.getAttribute('href')).toBe('https://example.com/docs');
   expect(link.getAttribute('target')).toBe('_blank');
   expect(link.getAttribute('rel')).toBe('noopener noreferrer');
-  expect(link.className).toBe('inline-flex items-center gap-1');
+  expect(link.querySelector('svg')).not.toBeNull();
 });

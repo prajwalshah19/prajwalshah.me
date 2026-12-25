@@ -3,6 +3,7 @@ import { useRequest } from '../hooks/useRequest';
 import RequestError from '../components/RequestError';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
 import { ArrowUpRight } from 'lucide-react';
+import InlineArrow from '../components/InlineArrow';
 import ExperienceList from '../components/ExperienceList';
 import { getAboutText, getGithubLink, getLinkedinLink } from '../services/textData';
 
@@ -19,7 +20,6 @@ const portableTextComponents: PortableTextComponents = {
     },
   },
   marks: {
-    // Inline (not inline-flex) so long link text still wraps mid-phrase.
     link: ({ value, children }) => (
       <a
         href={value?.href}
@@ -28,10 +28,7 @@ const portableTextComponents: PortableTextComponents = {
         className="underline underline-offset-2 hover:opacity-70 transition-opacity"
       >
         {children}
-        <ArrowUpRight
-          className="inline w-3 h-3 ml-0.5 align-[-0.1em] shrink-0"
-          aria-hidden="true"
-        />
+        <InlineArrow />
       </a>
     ),
   },
