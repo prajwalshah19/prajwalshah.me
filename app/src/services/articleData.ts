@@ -24,7 +24,7 @@ const hiddenSlugs = [
   'interaction-models-financial-streams',
 ];
 
-const visibleArticle = `_type == "article" && !(slug.current in ${JSON.stringify(hiddenSlugs)})`;
+export const visibleArticle = `_type == "article" && !(slug.current in ${JSON.stringify(hiddenSlugs)})`;
 
 export const getArticleSummaries = async (): Promise<ArticleSummary[]> => {
   const query = `*[${visibleArticle} && defined(slug.current)] | order(date desc, _id asc) {

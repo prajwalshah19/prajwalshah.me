@@ -4,7 +4,7 @@ import RequestError from '../components/RequestError';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
 import { ArrowUpRight } from 'lucide-react';
 import InlineArrow from '../components/InlineArrow';
-import ExperienceList from '../components/ExperienceList';
+import RecentList from '../components/RecentList';
 import { getAboutText, getGithubLink, getLinkedinLink, getXLink } from '../services/textData';
 
 const portableTextComponents: PortableTextComponents = {
@@ -84,9 +84,9 @@ const Home: React.FC = () => {
         )}
 
         <h2 className="text-sm font-semibold text-primary dark:text-secondary mt-12 mb-2">
-          Experience
+          Recent
         </h2>
-        <ExperienceList />
+        <RecentList />
       </div>
     </>
   );

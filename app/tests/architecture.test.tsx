@@ -104,7 +104,7 @@ test('a missing article is not advertised as coming soon', async () => {
 });
 
 test('Home distinguishes missing about text from loading', async () => {
-  fetch.mockImplementation((query: string) => Promise.resolve(query.includes('experience') ? [] : null));
+  fetch.mockImplementation((query: string) => Promise.resolve(query.includes('[0...3]') ? [] : null));
   render(<MemoryRouter><Home /></MemoryRouter>);
   expect(await screen.findByText('About information is not available yet.')).toBeTruthy();
 });
