@@ -5,7 +5,7 @@ import { PortableText, PortableTextComponents } from '@portabletext/react';
 import { ArrowUpRight } from 'lucide-react';
 import InlineArrow from '../components/InlineArrow';
 import ExperienceList from '../components/ExperienceList';
-import { getAboutText, getGithubLink, getLinkedinLink } from '../services/textData';
+import { getAboutText, getGithubLink, getLinkedinLink, getXLink } from '../services/textData';
 
 const portableTextComponents: PortableTextComponents = {
   block: {
@@ -38,13 +38,16 @@ const Home: React.FC = () => {
   const aboutResult = useRequest('about', getAboutText);
   const githubResult = useRequest('github', getGithubLink);
   const linkedinResult = useRequest('linkedin', getLinkedinLink);
+  const xResult = useRequest('x', getXLink);
   const about = aboutResult.status === 'ready' ? aboutResult.data : null;
   const githubLink = githubResult.status === 'ready' ? githubResult.data : null;
   const linkedinLink = linkedinResult.status === 'ready' ? linkedinResult.data : null;
+  const xLink = xResult.status === 'ready' ? xResult.data : null;
 
   const links = [
     { label: 'GitHub', url: githubLink?.content },
     { label: 'LinkedIn', url: linkedinLink?.content },
+    { label: 'X', url: xLink?.content },
   ].filter((link) => link.url);
 
   return (
@@ -53,7 +56,7 @@ const Home: React.FC = () => {
         {aboutResult.status === 'loading' && <p role="status">Loading about…</p>}
         {aboutResult.status === 'error' && <RequestError label="the about section" />}
         {aboutResult.status === 'ready' && !about?.content?.length && <p role="status">About information is not available yet.</p>}
-        {(githubResult.status === 'error' || linkedinResult.status === 'error') && <RequestError label="some social links" />}
+        {(githubResult.status === 'error' || linkedinResult.status === 'error' || xResult.status === 'error') && <RequestError label="some social links" />}
         <div className="text-sm text-primary dark:text-secondary leading-relaxed">
           {about?.content && (
             <PortableText

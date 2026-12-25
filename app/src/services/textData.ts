@@ -68,3 +68,12 @@ export const getLinkedinLink = async (): Promise<PlainText | null> => {
     }`;
   return client.fetch(query);
 };
+
+export const getXLink = async (): Promise<PlainText | null> => {
+  const query = `*[_type == "plainText" && label == "xLink"][0]{
+      _id,
+      label,
+      content
+    }`;
+  return client.fetch(query);
+};
